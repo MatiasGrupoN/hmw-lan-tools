@@ -1,0 +1,16 @@
+node_modules/
+build/
+dist/
+.local/
+*.ff
+*.iwd
+*.exe
+*.dll
+*.gscbin
+*.log
+*.dmp
+*.mp4
+*.zip
+server.cfg
+*.backup
+*.before
