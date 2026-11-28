@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<compatibility version="0.1.0-preview" label="HMW 1.6.7 (paquete comprobado)">
+  <uiSha256>f069ae87b4367f321acebf530a61b1da81b58d89e35500a18c42c1a696d1b81a</uiSha256>
+  <coreSha256>f4a1600fcc1eb56f87b0b615199a66d71a4ae83fe64cf91f1de937d1d87d27af</coreSha256>
+  <acceptedBoot>f4a0c3201c72a2cc891f1c99de29464482902facd350ad66cca78b427dc5a9fc</acceptedBoot>
+  <acceptedBoot>f069ae87b4367f321acebf530a61b1da81b58d89e35500a18c42c1a696d1b81a</acceptedBoot>
+</compatibility>
