@@ -1,5 +1,7 @@
 # Construccion local de la interfaz
 
+Si querés instalar el mod sin construirlo vos, empezá por la [guía para principiantes](GUIA-PRINCIPIANTES.md). Esta página es el procedimiento técnico para preparar el paquete del menú.
+
 Requiere Node.js y PowerShell 7, un ZoneTool compatible con H1 y un workspace de ZoneTool que ya pueda cargar los recursos de tu juego. El repositorio no suministra esos ejecutables, DLLs, fastfiles base ni una instalacion de ZoneTool. No sirve copiar solo zonetool.exe a una carpeta vacia.
 
 La version utilizada durante el desarrollo tenia soporte para H1, comandos `dumpzone h1`, `buildzone` y `-verifyzone`. Otras versiones deben verificarse por separado. No se requiere modificar ni excluir el antivirus como parte de este proyecto.
