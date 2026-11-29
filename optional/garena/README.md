@@ -1,5 +1,7 @@
 # Garena (opcional)
 
+**Garena (NoBots): se utiliza para jugadores humanos.** No dispone de una red de navegación completa. El controlador LAN no crea bots aquí y retira los que queden al cambiar de mapa. La prueba experimental de tres nodos fue retirada; no forma parte de esta versión.
+
 El mapa completo y su conversion no se redistribuyen aqui. Se necesitan los archivos originales de mp_garena, una exportacion/conversion compatible de IW3 a H1 y los permisos correspondientes si se comparte el mapa convertido.
 
 Se incluye _garena_ctf.gsc: helper de banderas visibles en el mapa convertido. Llamarlo desde el init del mapa solo en CTF y registrar el rawfile en el CSV de ZoneTool. Declarar como dependencias los modelos h1_flag_mp_domination_usmc_blue, h1_flag_mp_domination_arab_red y tag_origin.
