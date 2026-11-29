@@ -183,3 +183,14 @@ dvars.lan_vote_open="0";tick();assert(votingMenu.closed,"vote window must close 
 dvars.lan_vote_open="1";dvars.lan_vote_session="5";tick()
 assert(menus[#menus]~=votingMenu and hasText(menus[#menus],"Capturar la Bandera"),"next match did not reset to CTF")
 print("PASS: map/mode voting, CTF default every match, atomic numeric packet, changed vote, close and reopen next match")
+
+for i=1,5 do tick() end
+local exitMenu=menus[#menus];local before=#executed
+click("vote_exit");assert(exitMenu.closed,"exit must close voting")
+assert(executed[#executed]=="disconnect" and #executed==before+1,"exit did not disconnect")
+dvars.lan_vote_open="1";for i=1,5 do tick() end
+assert(menus[#menus]==exitMenu and exitMenu.closed,"dismissed vote reopened")
+dvars.lan_vote_session="6";for i=1,5 do tick() end
+assert(menus[#menus]~=exitMenu,"new match must still allow voting")
+menus[#menus].back();assert(executed[#executed]=="disconnect","Escape/back did not exit")
+print("PASS: vote exit button and Escape disconnect; dismissed session cannot reopen; later match can vote")
