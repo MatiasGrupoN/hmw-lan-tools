@@ -28,3 +28,11 @@
 - Se observo un aviso de limite de iconos del minimapa en HMW; no se corrige aqui.
 - El catalogo de mapas debe corresponder a mapas realmente instalados. Agregar un nombre no instala el mapa.
 - Los clientes requieren la interfaz del proyecto; no alcanza con instalar solo el script del servidor.
+
+## Comprobaciones del 28 de noviembre de 2026
+
+- El usuario confirmó votación al terminar Garena y carga de Crash en CTF.
+- Los bots se mueven en Crash; en Garena el diagnóstico confirmó cero nodos de navegación. Garena sigue pendiente para bots.
+- Una prueba de recuperación de visión instalada por separado en Garena permitió volver del misil.
+- Se corrigió la votación que se abría al salir manualmente: se excluyen finales forzados y End Game del host, y se agregó Salir al menú/Esc a la ventana. Pasó pruebas simuladas; falta confirmar esa salida dentro del juego.
+- El instalador 0.1.1-preview incluye la corrección de votación. La recuperación experimental de visión de Garena sigue siendo una prueba separada; el instalador no incluye el mapa.
