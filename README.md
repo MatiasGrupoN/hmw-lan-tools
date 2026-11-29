@@ -2,6 +2,12 @@
 
 Panel de administracion con mouse, bots, banderas visibles de Capture The Flag y votacion de mapa/modo para **HorizonMW / Modern Warfare Remastered en PC**. Proyecto comunitario, desarrollado y probado inicialmente con HMW 1.6.7.
 
+## Instalador con ventana para Windows
+
+El proyecto incluye el código de un **instalador `.exe`** que pide la carpeta del juego, permite elegir host o cliente, guarda respaldo y puede restaurar. El ejecutable se genera para una base compatible de HMW y se entrega aparte del ZIP del código fuente. Quien usa ese paquete no necesita construir el menú ni ejecutar PowerShell.
+
+[Cómo usar y generar el instalador](docs/INSTALADOR-WINDOWS.md).
+
 ## ¿Es tu primera instalación?
 
 Seguí la **[guía paso a paso para principiantes en Windows](docs/GUIA-PRINCIPIANTES.md)**. Explica cómo encontrar la carpeta del juego, hacer un respaldo, copiar los archivos, configurar mapas, abrir F12 y probar la votación. Incluye instrucciones distintas para la PC que crea la partida y las que solo se conectan.
