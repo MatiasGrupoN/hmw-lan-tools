@@ -11,7 +11,7 @@ init()
 
 native_vote_entry()
 {
-    if (getdvarint("lan_vote_enable"))
+    if (vote_allowed(false))
         run_vote();
 }
 
@@ -31,6 +31,27 @@ endwait(force, notifies, extra, winner)
         [[level.lan_vote_previous_endwait]](force, notifies, extra, winner);
     else
         wait 4;
+}
+
+exit_requested()
+{
+    return isdefined(level.lan_vote_exit_requested) && level.lan_vote_exit_requested;
+}
+
+vote_allowed(force)
+{
+    return getdvarint("lan_vote_enable") && (!isdefined(force) || !force) && !exit_requested();
+}
+
+request_exit()
+{
+    // Ending the local host's private game is an exit, not another round.
+    if (getdvarint("dedicated") || !self ishost())
+        return;
+    level.lan_vote_exit_requested = true;
+    level.lan_vote_active = false;
+    publish_all("lan_vote_open", 0);
+    logprint("[LAN_VOTE] host requested normal exit; voting suppressed\n");
 }
 
 valid_mode(mode)
@@ -158,6 +179,11 @@ listen_votes()
     for (;;)
     {
         self waittill("luinotifyserver", action, value);
+        if (action == "end_game")
+        {
+            self request_exit();
+            continue;
+        }
         if (action == "lan_vote" && isdefined(value))
             self accept_vote(int(value));
     }
@@ -272,6 +298,8 @@ collect_votes()
 
 run_vote()
 {
+    if (!vote_allowed(false))
+        return;
     if (isdefined(level.lan_vote_completed))
         return;
     level.lan_vote_completed = true;
@@ -300,6 +328,12 @@ run_vote()
     }
     for (seconds = level.lan_vote_seconds; seconds > 0; seconds--)
     {
+        if (exit_requested())
+        {
+            level.lan_vote_active = false;
+            publish_all("lan_vote_open", 0);
+            return;
+        }
         result = collect_votes();
         publish_all("lan_vote_seconds", seconds);
         publish_all("lan_vote_count", result.total + "/" + result.humans);
@@ -308,6 +342,12 @@ run_vote()
             leading = level.lan_vote_maps[int(result.winner / 32)] + " / " + level.lan_vote_modes[result.winner % 32] + " (" + result.best + " votos)";
         publish_all("lan_vote_leading", leading);
         wait 1;
+    }
+    if (exit_requested())
+    {
+        level.lan_vote_active = false;
+        publish_all("lan_vote_open", 0);
+        return;
     }
     result = collect_votes();
     level.lan_vote_active = false;
