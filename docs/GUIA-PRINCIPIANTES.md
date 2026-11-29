@@ -1,5 +1,7 @@
 # Guía de instalación para principiantes: Windows
 
+**Si recibiste `HMW-LAN-Tools-Setup.exe`, empezá por la [guía del instalador con ventana](INSTALADOR-WINDOWS.md).** Ese paquete ya incluye el menú: elegís la carpeta del juego y el tipo de instalación. Los pasos de copia manual de esta página son para instalar desde los archivos del proyecto.
+
 Esta guía explica cómo agregar HMW LAN Tools a un juego que ya tenés instalado. No necesitás saber programar para seguir la instalación manual.
 
 **Primero necesitás que Modern Warfare Remastered con HMW funcione normalmente.** Este proyecto agrega funciones a HMW; no instala el juego ni convierte una instalación sin HMW en una instalación con HMW.
