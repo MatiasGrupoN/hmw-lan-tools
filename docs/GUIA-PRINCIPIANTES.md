@@ -277,13 +277,15 @@ Si no podés conectarte, primero verificá que ambas PCs puedan jugar juntas en 
 
 Para la primera instalación es más sencillo probar Private Match. Cuando eso funcione, podés preparar el dedicado:
 
-1. Usá una PC con la instalación completa de host de esta guía.
+1. Usá una PC con la instalación completa de host de esta guía. Copiá también los cuatro GSC a hmw-mod\zone\user_scripts\mp para que los encuentre el dedicado. El instalador 0.1.3 y el script Install.ps1 actual lo hacen automáticamente.
 2. Copiá `config\INICIAR-SERVIDOR-LAN.cmd` del proyecto a la carpeta del juego, junto a `hmw-mod.exe` y `server.cfg`.
 3. Revisá que la primera entrada de la rotación sea un mapa instalado.
 4. Ejecutá el `.cmd` para iniciar el servidor.
 5. Entrá desde el cliente con el método de conexión LAN de HMW.
 
 No hace falta activar F12 para que el dedicado lea `server.cfg`: el lanzador ya lo hace. Si querés administrar remotamente, configurá tus propios GUIDs siguiendo [CONFIGURATION.md](CONFIGURATION.md). La administración remota todavía necesita pruebas adicionales.
+
+Para actualizar desde versiones anteriores y revisar el controlador de bots, seguí [la guía del dedicado](DEDICADO.md).
 
 ## 17. Problemas comunes
 

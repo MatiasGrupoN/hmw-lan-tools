@@ -7,7 +7,7 @@ $gamePath=[IO.Path]::GetFullPath($manifest.gameDir)
 if(Get-Process -Name 'hmw-mod' -ErrorAction SilentlyContinue){throw 'Close HMW before restoring'}
 $prefix=$gamePath.TrimEnd('\','/')+[IO.Path]::DirectorySeparatorChar
 $backupPrefix=$backupPath.TrimEnd('\','/')+[IO.Path]::DirectorySeparatorChar
-$allowed=@('hmw-mod/zone/hmw_pre_gfx.ff','hmw-mod/user_scripts/mp/lan_admin.gsc','hmw-mod/user_scripts/mp/lan_bots.gsc','hmw-mod/user_scripts/mp/lan_ctf_visuals.gsc','hmw-mod/user_scripts/mp/lan_mapvote.gsc','server.cfg')
+$allowed=@('hmw-mod/zone/hmw_pre_gfx.ff','hmw-mod/user_scripts/mp/lan_admin.gsc','hmw-mod/user_scripts/mp/lan_bots.gsc','hmw-mod/user_scripts/mp/lan_ctf_visuals.gsc','hmw-mod/user_scripts/mp/lan_mapvote.gsc','server.cfg','hmw-mod/zone/user_scripts/mp/lan_admin.gsc','hmw-mod/zone/user_scripts/mp/lan_bots.gsc','hmw-mod/zone/user_scripts/mp/lan_ctf_visuals.gsc','hmw-mod/zone/user_scripts/mp/lan_mapvote.gsc','zone/scripts/mp/spawbot.gsc')
 foreach($record in $manifest.files){
  if($record.relative -notin $allowed){throw 'Unexpected path in backup manifest'}
  $target=[IO.Path]::GetFullPath((Join-Path $gamePath $record.relative))

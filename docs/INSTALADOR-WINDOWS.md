@@ -80,3 +80,14 @@ Genera `dist/HMW-LAN-Tools-Setup.exe` y `dist/SHA256SUMS.txt`. El ejecutable con
 `installer/compatibility.xml` identifica el paquete UI, la base de HMW y los menús que acepta reemplazar. Al soportar otra versión, revisar la construcción de UI y actualizar esas huellas; no eliminar la comprobación para aceptar cualquier base.
 
 Las pruebas usan carpetas ficticias y comprueban host/cliente, conservación de configuración y codificación de teclas, instalación repetida, respaldo, restauración exacta, cambios posteriores, errores de copia, respaldo dañado y límites de rutas. También comprueban que los controles entren en la ventana. No ejecutan el juego.
+
+## Actualización 0.1.3-preview
+
+Las fuentes del instalador ahora instalan los scripts de host también en hmw-mod/zone/user_scripts/mp para el dedicado. Si reconocen el controlador antiguo zone/scripts/mp/spawbot.gsc por serverBotFill() y spawnBots(11), lo respaldan y sustituyen por el desactivador propio de compat/spawbot.gsc. La restauración devuelve el original. No se modifican controladores desconocidos. Cerrá cliente y dedicado antes de actualizar.
+
+El ejecutable debe construirse con el paquete UI correspondiente a esta revisión; el ejecutable 0.1.2 anterior no se actualiza al descargar las fuentes nuevas. La publicación de una nueva Release descargable sigue pendiente. Ver [dedicado](DEDICADO.md).
+
+
+## Nombre y seguimiento de versiones
+
+El generador usa la versión de installer/compatibility.xml en el nombre: HMW-LAN-Tools-Setup-0.1.3-preview.exe. Las propiedades del ejecutable muestran 0.1.3.0 y la versión informativa 0.1.3-preview. SHA256SUMS.txt identifica el archivo exacto. Conservá cada versión con su nombre; no renombres una compilación antigua como si fuera nueva. Cada actualización debe incrementar compatibility.xml y AssemblyInfo.cs antes de compilar.

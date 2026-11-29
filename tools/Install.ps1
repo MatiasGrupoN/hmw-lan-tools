@@ -16,6 +16,14 @@ $files=@(@{source=$packagePath;relative='hmw-mod/zone/hmw_pre_gfx.ff'})
 if(-not $ClientOnly){
  foreach($name in @('lan_admin.gsc','lan_bots.gsc','lan_ctf_visuals.gsc','lan_mapvote.gsc')){
   $files+=@{source=(Join-Path $repoRoot ('scripts/mp/'+$name));relative=('hmw-mod/user_scripts/mp/'+$name)}
+  $files+=@{source=(Join-Path $repoRoot ('scripts/mp/'+$name));relative=('hmw-mod/zone/user_scripts/mp/'+$name)}
+ }
+ $legacy=Join-Path $gamePath 'zone/scripts/mp/spawbot.gsc'
+ if(Test-Path -LiteralPath $legacy){
+  $old=Get-Content -LiteralPath $legacy -Raw
+  if($old.Contains('serverBotFill()') -and $old -match 'spawnBots\s*\(\s*11\s*\)'){
+   $files+=@{source=(Join-Path $repoRoot 'compat/spawbot.gsc');relative='zone/scripts/mp/spawbot.gsc'}
+  }
  }
  if($InstallConfig){$files+=@{source=(Join-Path $repoRoot 'config/server.example.cfg');relative='server.cfg'}}
 }

@@ -77,6 +77,10 @@ register_players()
                 player.lan_ui_epoch = 0;
                 player.lan_ui_nonce = 0;
                 player.lan_local_last_seq = getdvarint("lan_local_seq");
+                if (!getdvarint("dedicated") && player ishost())
+                    player setclientdvar("lan_admin_transport", "local");
+                else
+                    player setclientdvar("lan_admin_transport", "remote");
                 player setclientdvar("lan_ui_open", 0);
                 player thread input_loop();
                 player thread ui_messages();
@@ -102,7 +106,7 @@ input_loop()
             self close_panel();
             continue;
         }
-        if (self ishost())
+        if (!getdvarint("dedicated") && self ishost())
         {
             self drain_local_queue();
             request = getdvarint("lan_admin_request");
@@ -247,6 +251,20 @@ ui_messages()
     for (;;)
     {
         self waittill("luinotifyserver", action, value);
+        if (action == "lan_ad_toggle")
+        {
+            if (!authorized(self))
+                continue;
+            if (isdefined(self.lan_last_remote_toggle) && gettime() - self.lan_last_remote_toggle < 250)
+                continue;
+            self.lan_last_remote_toggle = gettime();
+            logprint("[LAN_ADMIN] remote F12 request slot=" + self getentitynumber() + "\n");
+            if (self.lan_admin_open)
+                self close_panel();
+            else
+                self open_panel();
+            continue;
+        }
         self process_ui_action(action, value);
     }
 }
@@ -440,7 +458,7 @@ perform_confirmation(nonce)
 // Listen-host data is written locally as well as sent through client commands.
 publish(name, value)
 {
-    if (self ishost())
+    if (!getdvarint("dedicated") && self ishost())
         setdvar(name, value);
     self setclientdvar(name, value);
 }
@@ -476,7 +494,7 @@ publish_maps()
 // Numbered slots preserve ordering if several UI changes occur in one frame.
 drain_local_queue()
 {
-    if (!authorized(self) || !self ishost())
+    if (!authorized(self) || getdvarint("dedicated") || !self ishost())
         return;
     highest = getdvarint("lan_local_seq");
     if (highest < self.lan_local_last_seq)

@@ -104,7 +104,10 @@ namespace HmwLanInstaller
         internal static readonly HashSet<string> Allowed = new HashSet<string>(new string[] {
             "hmw-mod/zone/hmw_pre_gfx.ff", "hmw-mod/user_scripts/mp/lan_admin.gsc",
             "hmw-mod/user_scripts/mp/lan_bots.gsc", "hmw-mod/user_scripts/mp/lan_ctf_visuals.gsc",
-            "hmw-mod/user_scripts/mp/lan_mapvote.gsc", "server.cfg", "players2/keys_mp.cfg"
+            "hmw-mod/user_scripts/mp/lan_mapvote.gsc", "server.cfg", "players2/keys_mp.cfg",
+            "hmw-mod/zone/user_scripts/mp/lan_admin.gsc", "hmw-mod/zone/user_scripts/mp/lan_bots.gsc",
+            "hmw-mod/zone/user_scripts/mp/lan_ctf_visuals.gsc", "hmw-mod/zone/user_scripts/mp/lan_mapvote.gsc",
+            "zone/scripts/mp/spawbot.gsc"
         }, StringComparer.OrdinalIgnoreCase);
         internal static string Hash(byte[] bytes)
         { using (SHA256 sha = SHA256.Create()) return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant(); }
@@ -194,7 +197,18 @@ namespace HmwLanInstaller
             {
                 string[] names = { "admin", "bots", "flags", "votes" };
                 string[] targets = { "lan_admin", "lan_bots", "lan_ctf_visuals", "lan_mapvote" };
-                for (int i = 0; i < names.Length; i++) Add(changes, root, "hmw-mod/user_scripts/mp/" + targets[i] + ".gsc", package.Files[names[i]]);
+                for (int i = 0; i < names.Length; i++)
+                {
+                    Add(changes, root, "hmw-mod/user_scripts/mp/" + targets[i] + ".gsc", package.Files[names[i]]);
+                    Add(changes, root, "hmw-mod/zone/user_scripts/mp/" + targets[i] + ".gsc", package.Files[names[i]]);
+                }
+                string legacy = Within(root, "zone/scripts/mp/spawbot.gsc");
+                if (File.Exists(legacy))
+                {
+                    string old = File.ReadAllText(legacy);
+                    if (old.Contains("serverBotFill()") && Regex.IsMatch(old, @"spawnBots\s*\(\s*11\s*\)"))
+                        Add(changes, root, "zone/scripts/mp/spawbot.gsc", package.Files["legacybots"]);
+                }
                 if (options.Configure)
                 {
                     string config = Within(root, "server.cfg");

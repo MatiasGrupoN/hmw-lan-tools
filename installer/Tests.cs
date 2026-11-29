@@ -57,7 +57,7 @@ namespace HmwLanInstaller
             try
             {
                 Package package = Package.Load();
-                Assert(package.Files.Count == 6, "Payload missing files");
+                Assert(package.Files.Count == 7, "Payload missing files");
                 Assert(Encoding.UTF8.GetString(package.Files["admin"]).Contains("default_dvar(\"lan_admin_guids\", \"\")"), "Personal administrator embedded");
                 Assert(!Encoding.UTF8.GetString(package.Files["config"]).Split('\n').Any(line => line.TrimStart().StartsWith("set rcon_password ", StringComparison.OrdinalIgnoreCase)), "Private config embedded");
                 string host = MakeGame(Path.Combine(output, "host"), package);
@@ -66,7 +66,13 @@ namespace HmwLanInstaller
                 byte[] originalKeys = new UTF8Encoding(true).GetPreamble().Concat(Encoding.UTF8.GetBytes("bind W \"+forward\"\r\nbind \"F12\" \"old-command\"\r\n// acción\r\n")).ToArray();
                 File.WriteAllText(Path.Combine(host, "server.cfg"), originalConfig, new UTF8Encoding(false));
                 File.WriteAllBytes(Path.Combine(host, "players2/keys_mp.cfg"), originalKeys);
+                string legacyPath = Path.Combine(host, "zone/scripts/mp/spawbot.gsc");
+                Directory.CreateDirectory(Path.GetDirectoryName(legacyPath));
+                string originalLegacy = "init() { serverBotFill(); } serverBotFill() { spawnBots(11); }";
+                File.WriteAllText(legacyPath, originalLegacy);
                 Core.Install(host, package, new Options(), null, null);
+                Assert(File.ReadAllText(legacyPath).Contains("HMW_LAN_TOOLS_LEGACY_BOTS_DISABLED"), "Legacy bot filler remained active");
+                Assert(File.Exists(Path.Combine(host, "hmw-mod/zone/user_scripts/mp/lan_admin.gsc")), "Dedicated scripts absent");
                 string config = File.ReadAllText(Path.Combine(host, "server.cfg"));
                 Assert(config.Contains("test-only-local-value"), "Existing credential lost");
                 Assert(config.Contains("gametype dom map mp_bog"), "Rotation overwritten");
@@ -89,6 +95,8 @@ namespace HmwLanInstaller
                 Assert(File.ReadAllBytes(Path.Combine(host, "players2/keys_mp.cfg")).SequenceEqual(originalKeys), "Bindings restore not exact");
                 Assert(File.ReadAllText(boot) == "fixture original boot", "UI restore not exact");
                 Assert(!File.Exists(Path.Combine(host, "hmw-mod/user_scripts/mp/lan_mapvote.gsc")), "New script not removed on restore");
+                Assert(File.ReadAllText(legacyPath) == originalLegacy, "Legacy bot script restore not exact");
+                Assert(!File.Exists(Path.Combine(host, "hmw-mod/zone/user_scripts/mp/lan_admin.gsc")), "Dedicated scripts left after restore");
                 Refuses(delegate { Core.LatestBackup(host); }, "Restored backup still considered installed");
 
                 string rollback = MakeGame(Path.Combine(output, "rollback"), package);

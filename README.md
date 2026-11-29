@@ -38,6 +38,8 @@ pwsh -File tools/Install.ps1 -GameDir 'D:\Juegos\MWR' -UiPackage '.\build\hmw_pr
 
 Todas las PCs que votan necesitan el mismo paquete de interfaz. Los scripts GSC y `server.cfg` se necesitan en la PC que aloja la partida; usar `-ClientOnly` al instalar en las otras PCs.
 
+Ver también [servidor dedicado: instalación y diagnóstico](docs/DEDICADO.md). El instalador 0.1.3-preview incluye las dos rutas de scripts y la compatibilidad con el controlador antiguo de bots. Las últimas correcciones remotas siguen pendientes de prueba dentro del juego.
+
 ## Uso
 
 Para una partida privada, abrir F12, elegir mapa/modo, activar **Cargar server.cfg: Si** y confirmar. Para un dedicado, copiar el lanzador de `config/` junto a `hmw-mod.exe` y ejecutarlo despues de configurar el servidor.
@@ -60,3 +62,5 @@ Las pruebas simulan la interfaz y su protocolo. La compilacion GSC y la verifica
 Solo se publica el codigo del proyecto y las instrucciones. Los fastfiles, mapas completos, modelos, texturas, ejecutables y herramientas externas se obtienen por separado. La adaptacion de Garena requiere los archivos originales del mapa; ver su documentacion.
 
 Licencia MIT para el codigo original de este repositorio. No es un producto oficial de Activision, Raven, Infinity Ward ni HorizonMW.
+
+[Historial de versiones](docs/CHANGELOG.md). El ejecutable actual se genera como HMW-LAN-Tools-Setup-0.1.3-preview.exe; la publicación del binario en una Release sigue pendiente.

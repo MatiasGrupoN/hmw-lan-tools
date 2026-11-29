@@ -200,3 +200,22 @@ dvars.lan_vote_session="6";for i=1,5 do tick() end
 assert(menus[#menus]~=exitMenu,"new match must still allow voting")
 menus[#menus].back();assert(executed[#executed]=="disconnect","Escape/back did not exit")
 print("PASS: vote exit button and Escape disconnect; dismissed session cannot reopen; later match can vote")
+
+dvars.lan_vote_open="0";dvars.lan_ui_open="0";tick()
+local notifications={};Engine.NotifyServer=function(action,value) notifications[#notifications+1]={action,value} end
+dvars.sv_running="0";tick()
+dvars.lan_admin_request="1";tick()
+assert(#notifications==1 and notifications[1][1]=="lan_ad_toggle","remote F12 was not sent")
+for i=1,5 do tick() end;assert(#notifications==1,"held F12 duplicated request")
+dvars.lan_ui_epoch="9";dvars.lan_ui_open="1";tick()
+assert(notifications[#notifications][1]=="lan_ad_opened" and notifications[#notifications][2]==9,"remote UI did not acknowledge")
+for i=1,5 do tick() end;click("restart");assert(notifications[#notifications][1]=="lan_ad_restart","remote action not delivered")
+dvars.lan_admin_request="0";tick();assert(notifications[#notifications][1]=="lan_ad_toggle","second remote F12 missing")
+print("PASS: remote F12 bridge, no repeated toggles, remote acknowledgement and admin action")
+
+-- Dedicated transport overrides stale local server state.
+dvars.sv_running="1";dvars.lan_admin_transport="remote"
+local prior=#notifications
+dvars.lan_admin_request="1";tick()
+assert(#notifications==prior+1 and notifications[#notifications][1]=="lan_ad_toggle","stale sv_running blocked remote F12")
+print("PASS: dedicated transport overrides stale sv_running")

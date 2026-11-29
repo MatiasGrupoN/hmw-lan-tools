@@ -22,3 +22,10 @@ El selector Cargar server.cfg solo actua al aplicar mapa y modo. Ese archivo pue
 Los bots nunca deben expulsar humanos: el controlador limita su objetivo al espacio disponible y elimina solo entidades identificadas como bots. El limite de jugadores sigue dependiendo del motor/HMW.
 
 Para desactivar la votacion durante la sesion: `set lan_vote_enable 0`. Para activarla sin recargar el archivo: `set lan_vote_enable 1` y configurar sv_maprotation antes de terminar la partida.
+
+## Administración de un dedicado
+
+Ver [instalación y diagnóstico del dedicado](DEDICADO.md). Conectarse a 127.0.0.1 no otorga permisos de administrador: agregá el GUID de tu propio jugador a lan_admin_guids en el server.cfg privado y reiniciá el dedicado. El repositorio y el instalador dejan la lista vacía.
+
+No uses varios controladores de población a la vez. La instalación 0.1.3 reconoce el antiguo zone/scripts/mp/spawbot.gsc que usa serverBotFill() y spawnBots(11), lo respalda y lo desactiva. Si tenés otro mod de bots, revisá su configuración por separado. Garena (NoBots) permanece solo para humanos.
+

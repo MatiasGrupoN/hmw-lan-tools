@@ -22,6 +22,7 @@ $payload=@{
  flags=(Join-Path $repoRoot 'scripts/mp/lan_ctf_visuals.gsc')
  votes=(Join-Path $repoRoot 'scripts/mp/lan_mapvote.gsc')
  config=(Join-Path $sourceDir 'default-server.cfg')
+ legacybots=(Join-Path $repoRoot 'compat/spawbot.gsc')
 }
 $resources=@()
 foreach($name in ($payload.Keys|Sort-Object)){
@@ -43,7 +44,9 @@ $compatibility.Save($packageManifest)
 $resources+=('/resource:'+$packageManifest+',Payload.Manifest')
 $sources=@((Join-Path $sourceDir 'Core.cs'),(Join-Path $sourceDir 'Program.cs'),(Join-Path $sourceDir 'AssemblyInfo.cs'))
 $references=@('/r:System.dll','/r:System.Core.dll','/r:System.Drawing.dll','/r:System.Windows.Forms.dll','/r:System.Xml.dll','/r:System.Xml.Linq.dll')
-$executable=Join-Path $outputDir 'HMW-LAN-Tools-Setup.exe'
+$version=[string]$compatibility.compatibility.version
+if($version -notmatch '^[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.-]+)?$'){throw 'Version de paquete no valida'}
+$executable=Join-Path $outputDir ('HMW-LAN-Tools-Setup-'+$version+'.exe')
 & $compiler /nologo /utf8output /optimize+ /platform:x64 /target:winexe /main:HmwLanInstaller.Program ('/win32manifest:'+(Join-Path $sourceDir 'app.manifest')) ('/out:'+$executable) @references @resources @sources
 if($LASTEXITCODE -ne 0){throw 'No se pudo compilar el instalador'}
 if($RunTests){
@@ -54,6 +57,6 @@ if($RunTests){
  if($LASTEXITCODE -ne 0){throw 'Fallaron las pruebas del instalador'}
 }
 $hash=(Get-FileHash -LiteralPath $executable -Algorithm SHA256).Hash.ToLowerInvariant()
-[IO.File]::WriteAllText((Join-Path $outputDir 'SHA256SUMS.txt'),($hash+'  HMW-LAN-Tools-Setup.exe'+[Environment]::NewLine))
+[IO.File]::WriteAllText((Join-Path $outputDir 'SHA256SUMS.txt'),($hash+'  '+[IO.Path]::GetFileName($executable)+[Environment]::NewLine))
 Write-Output ('Instalador generado: '+$executable)
 Write-Output ('SHA256: '+$hash)

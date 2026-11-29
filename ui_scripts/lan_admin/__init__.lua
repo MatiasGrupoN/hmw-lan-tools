@@ -30,6 +30,7 @@ local function protect(callback)
     end
 end
 local function localHost()
+    if text("lan_admin_transport")=="remote" then return false end
     return Engine.GetDvarBool("sv_running") == true or integer("sv_running") ~= 0
 end
 local function send(action,value)
@@ -332,7 +333,20 @@ local function voteTick()
     return true
 end
 
+ui.lastRemoteToggle=integer("lan_admin_request")
+local function pollRemoteToggle()
+    local current=integer("lan_admin_request")
+    if current==ui.lastRemoteToggle then return end
+    ui.lastRemoteToggle=current
+    local host=localHost()
+    print("[LAN_ADMIN_UI] F12 request="..current.." transport="..text("lan_admin_transport").." local="..tostring(host))
+    if host then return end
+    local ok,problem=pcall(Engine.NotifyServer,"lan_ad_toggle",current)
+    if not ok then report(problem) end
+end
+
 local function tick()
+    pollRemoteToggle()
     ui.clock=(ui.clock or 0)+1
     ui.ticks=ui.ticks+1
     if voteTick() then return end
@@ -388,7 +402,7 @@ local function installWatcher()
     root:addElement(LUI.UITimer.new(100,"lan_admin_arrow_tick"))
     ui.installing=false
     Engine.SetDvarFromString("lan_admin_ui_ready","1")
-    print("[LAN_ADMIN_UI] fixed arrow panel registered")
+    print("[LAN_ADMIN_UI] dedicated bridge v2 registered")
 end
 local originalBuild=LUI.MenuBuilder.BuildRegisteredType
 LUI.MenuBuilder.BuildRegisteredType=function(...)

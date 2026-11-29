@@ -40,3 +40,13 @@
 ## Garena sin bots (29 de noviembre de 2026)
 
 La prueba de tres nodos fue reconocida por HMW, pero no produjo recorridos útiles. Por decisión del usuario, se restauró el mapa anterior y se retiró la navegación experimental. Garena queda para jugadores humanos, figura como Garena (NoBots) en F12 y votación, y el controlador LAN no agrega bots en ese mapa; retira los que hayan quedado. La configuración de bots se conserva para los demás mapas. La recuperación del misil sigue instalada por separado. El instalador 0.1.2-preview incorpora la etiqueta y la exclusión de bots, sin incluir el mapa.
+
+## Dedicado: actualización del 29 de noviembre de 2026
+
+- El dedicado busca los scripts del proyecto en hmw-mod/zone/user_scripts/mp. La instalación de host ahora copia las mismas versiones allí y en hmw-mod/user_scripts/mp para las partidas privadas.
+- F12 transmite el cambio de lan_admin_request al servidor mediante Engine.NotifyServer. El servidor publica el transporte autorizado y valida el GUID; un sv_running antiguo del cliente no debe forzar el canal local.
+- La consola del cliente registra dedicated bridge v2 y cada solicitud F12; el servidor registra remote F12 request cuando la recibe.
+- Se identificó un controlador Autobots antiguo en zone/scripts/mp/spawbot.gsc que agregaba bots mientras LAN Tools los retiraba. El instalador reconoce esa variante por serverBotFill() y spawnBots(11), respalda el original y coloca una sustitución mínima que desactiva ese controlador. No incluye código de terceros ni reemplaza scripts desconocidos.
+- Instalador 0.1.3-preview: comprobaciones automáticas de instalación, copias para dedicado, restauración del controlador antiguo, rollback e interfaz. Las pruebas Lua incluyen transporte remoto con sv_running desactualizado.
+- **Todavía falta confirmar dentro del juego las últimas correcciones de F12 y del ciclo de bots en el dedicado.** No se consideran resueltas por las pruebas simuladas. La publicación del ejecutable como Release sigue pendiente.
+
