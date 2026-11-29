@@ -36,3 +36,7 @@
 - Una prueba de recuperación de visión instalada por separado en Garena permitió volver del misil.
 - Se corrigió la votación que se abría al salir manualmente: se excluyen finales forzados y End Game del host, y se agregó Salir al menú/Esc a la ventana. Pasó pruebas simuladas; falta confirmar esa salida dentro del juego.
 - El instalador 0.1.1-preview incluye la corrección de votación. La recuperación experimental de visión de Garena sigue siendo una prueba separada; el instalador no incluye el mapa.
+
+## Garena sin bots (29 de noviembre de 2026)
+
+La prueba de tres nodos fue reconocida por HMW, pero no produjo recorridos útiles. Por decisión del usuario, se restauró el mapa anterior y se retiró la navegación experimental. Garena queda para jugadores humanos, figura como Garena (NoBots) en F12 y votación, y el controlador LAN no agrega bots en ese mapa; retira los que hayan quedado. La configuración de bots se conserva para los demás mapas. La recuperación del misil sigue instalada por separado. El instalador 0.1.2-preview incorpora la etiqueta y la exclusión de bots, sin incluir el mapa.
