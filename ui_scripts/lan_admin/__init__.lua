@@ -52,7 +52,7 @@ local function readMaps()
     return maps,#maps==integer("lan_ui_map_count") and maps[1]=="mp_garena"
 end
 local function mapName(id)
-    if id=="mp_garena" then return "Garena" end
+    if id=="mp_garena" then return "Garena (NoBots)" end
     local key="MPUI_"..id:gsub("^mp_",""):upper()
     local value=clean(Engine.Localize(key))
     if value~="" and value~=key and not value:find("UNLOCALIZED") then return value end
