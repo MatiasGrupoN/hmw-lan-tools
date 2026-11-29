@@ -97,6 +97,12 @@ function click(id)
 end
 tick();local main=menus[#menus];last("lan_ad_opened",1)
 click("map_prev");last("lan_ad_map",0)
+function hasLabelFragment(e,fragment)
+ if e.value and tostring(e.value):find(fragment,1,true) then return true end
+ for _,child in ipairs(e.children) do if hasLabelFragment(child,fragment) then return true end end
+ return false
+end
+assert(hasLabelFragment(main,"Garena (NoBots)"),"Garena must be labeled NoBots")
 click("map_prev");last("lan_ad_map",1)
 click("map_next");last("lan_ad_map",0)
 click("mode_next");last("lan_ad_mode",1)
