@@ -258,6 +258,13 @@ local function closeVote()
     if vote.menu then pcall(LUI.FlowManager.RequestLeaveMenu,vote.menu) end
     vote.menu=nil;vote.opening=false
 end
+local function leaveVote()
+    vote.dismissedSession=vote.session
+    closeVote()
+    Engine.SetDvarFromString("lan_vote_open","0")
+    local ok,problem=pcall(Engine.Exec,"disconnect",0)
+    if not ok then vote.dismissedSession=nil;report(problem) end
+end
 local function submitVote()
     if #vote.maps==0 or #vote.modes==0 then return end
     local packet=vote.session*4096+vote.map*32+vote.mode
@@ -293,8 +300,9 @@ local function buildVote(controller)
     vote.feedback=label(panel,"El modo inicial es Capturar la Bandera. Tu voto se envia al pulsar Votar.",30,371,820,16,color.muted)
     vote.leading=label(panel,"",30,405,820,20,color.text)
     label(panel,"Sin votos: "..clean(text("lan_vote_fallback")),30,449,820,18,color.muted)
-    label(panel,"Solo cuentan los votos de jugadores; los bots no votan.",30,487,820,16,color.muted)
-    menu:AddBackButton(function() end)
+    label(panel,"Los bots no votan. Esc: salir al menu.",30,487,590,16,color.muted)
+    button(panel,"vote_exit","Salir al menu",640,475,210,34,leaveVote)
+    menu:AddBackButton(leaveVote)
     menu:addEventHandler("menu_close",function() if vote.menu==menu then vote.menu=nil;vote.opening=false end end)
     return menu
 end
@@ -302,6 +310,7 @@ local function voteTick()
     local requested=integer("lan_vote_open")==1 and not Engine.InFrontend()
     if not requested then if vote.menu or vote.opening then closeVote() end;return false end
     local session=integer("lan_vote_session")
+    if vote.dismissedSession==session then return false end
     if vote.session~=session then
         closeVote();close(false);vote.session=session
         local chunks={};for i=0,7 do chunks[#chunks+1]=text("lan_vote_maps_"..i) end
