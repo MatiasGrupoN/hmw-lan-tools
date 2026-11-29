@@ -62,7 +62,8 @@ maintain_population()
             desired = minimum;
         if (desired > room)
             desired = room;
-        if (!getdvarint("lan_bots_enable"))
+        // Garena has no complete navigation graph: never populate it with bots.
+        if (getdvar("mapname") == "mp_garena" || !getdvarint("lan_bots_enable"))
             desired = 0;
         summary = humans + " humans, " + bots.size + " bots, target=" + desired;
         if (!isdefined(level.lan_bots_last_summary) || level.lan_bots_last_summary != summary)
