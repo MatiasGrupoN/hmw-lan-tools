@@ -21,3 +21,15 @@
 ## 0.1.0-preview
 
 - Primer instalador Windows con selección de carpeta, host/cliente, respaldo y restauración.
+
+## Consola RCON 0.1.1-preview — 2 de diciembre de 2026
+
+Versionado independiente del instalador HMW LAN Tools.
+
+- Aplicación externa Windows: varios servidores, RCON UDP, consulta de mapa/modo y jugadores.
+- Perfiles con nombre, duplicación, exportación CFG y aplicación de reglas antes de cargar mapa.
+- Configuración de bots, plazas reservadas, votación y rotación mediante las variables del mod.
+- Claves de conexión separadas de los perfiles; guardado opcional cifrado con DPAPI.
+- Imágenes automáticas por identificador de mapa, catálogo local y prioridad para imágenes personalizadas.
+- 38 comprobaciones funcionales aprobadas contra un servidor UDP simulado y revisión visual de las pestañas.
+- Pendiente: validación contra dedicado real. Tiempo restante y marcador por equipos no disponibles por esta consulta RCON. No se distribuyen imágenes del juego en las fuentes.

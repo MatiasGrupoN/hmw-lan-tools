@@ -1,0 +1,63 @@
+HMW LAN CONSOLE — 0.1.1-preview
+Primera versión de prueba para Windows de 64 bits con .NET Framework 4.8.
+
+1. Extraé el ZIP completo en una carpeta tuya. No lo ejecutes dentro del ZIP.
+2. Abrí HMW-LAN-Console-0.1.1-preview.exe. No requiere instalación ni permisos de administrador.
+3. Seleccioná Servidor LAN y pulsá Editar conexión. Indicá IP, puerto UDP y contraseña RCON.
+   El ejemplo usa 127.0.0.1:27016. El puerto debe coincidir con net_port de tu dedicado.
+4. La clave debe estar configurada en el server.cfg PRIVADO del servidor:
+      set rcon_password "TU_CLAVE_SIN_ESPACIOS"
+   Reiniciá el dedicado después de configurar la clave. Esta aplicación no modifica ese archivo.
+5. Pulsá Consultar servidor. Una respuesta muestra el mapa, el modo y los jugadores.
+6. En Configuraciones, elegí un perfil o creá uno nuevo, ajustá las reglas y guardalo.
+   Guardar no envía cambios. Exportar .cfg genera un archivo sin contraseñas.
+7. Aplicar y cargar mapa interrumpe la partida del servidor elegido: revisá la confirmación.
+   Las reglas de tiempo/puntuación/rondas se aplican al cargar nuevamente el mapa.
+
+También podés pulsar Ver ejemplo sin conexión para recorrer la ventana sin un servidor.
+Los datos del ejemplo están identificados como simulados. Para volver, pulsá Consultar servidor.
+
+IMÁGENES AUTOMÁTICAS DE MAPAS
+Al consultar el servidor, la consola busca automáticamente MapImages/<nombre-del-mapa>.jpg (o PNG/BMP).
+El paquete local preparado para esta PC incluye 50 imágenes extraídas de tu instalación, incluido Garena.
+Conservá la carpeta MapImages junto al ejecutable. RCON informa el mapa; no transmite la imagen.
+Elegir otra imagen permite reemplazar la automática; Usar automática vuelve al catálogo.
+También podés poner tus imágenes en Data/MapImages: tienen prioridad sobre el catálogo del paquete.
+Si el mapa no tiene imagen, aparece su nombre y podés elegir una manualmente.
+Cuatro mapas de esta instalación usan BC7 y todavía no se incluyeron: mp_alpha, mp_bravo,
+mp_courtyard_ss y mp_lambeth. Las imágenes del juego no se incluyen en las fuentes del repositorio.
+
+ACTUALIZAR DESDE 0.1.0
+Cerrá la consola anterior. Extraé este ZIP completo. Si querés conservar conexiones, claves recordadas
+para tu mismo usuario de Windows y perfiles, copiá la carpeta Data de la versión anterior junto al
+nuevo ejecutable. No sobrescribas Data si ya configuraste la versión nueva. No cambia la clave RCON.
+
+DATOS Y CONTRASEÑAS
+Los servidores y perfiles se guardan en Data/console.xml, al lado del ejecutable.
+Por defecto la clave solo dura durante la sesión. Si elegís recordarla, queda cifrada para tu usuario
+de Windows (DPAPI); no se puede trasladar descifrada a otro usuario. No compartas tu carpeta Data.
+Cada guardado conserva console.xml.bak. El registro console.log oculta las claves conocidas, pero puede
+contener nombres e identificadores de jugadores. No publiques tus datos privados.
+Los perfiles no incluyen rcon_password, contraseñas de partida ni GUIDs de administradores.
+
+ALCANCE DE ESTA PRIMERA VERSIÓN
+- Destinada al servidor DEDICADO de HMW, cuyo código implementa RCON por UDP.
+- Para bots y votación se necesitan los scripts LAN Tools instalados en el servidor.
+- Garena es NoBots. La aplicación no modifica el mapa ni agrega navegación.
+- Mapa/modo y puntuación individual se consultan por RCON. Marcador por equipos y tiempo restante
+  todavía no están disponibles: requieren ampliar la información del mod.
+- No guarda un server.cfg remotamente en disco. Envía sus ajustes a la sesión del servidor.
+  Para conservarlos tras reiniciar el proceso, exportá el perfil y copiá/ejecutá su .cfg en el servidor.
+- El catálogo no instala mapas. Usá mapas que tengan el servidor y sus clientes.
+- Una respuesta vacía confirma recepción, no que todos los ajustes hayan surtido efecto.
+- Si falla una orden al aplicar un perfil, puede quedar configuración parcial. Revisá Consola RCON.
+- La carga opcional de server.cfg puede cambiar el servidor antes de que se apliquen los valores del perfil.
+- No cambia los scripts ni arregla la tecla F12: funciona por una conexión externa independiente.
+- Probada con un servidor UDP simulado y pruebas automáticas; falta la prueba real con tu dedicado.
+
+Si no conecta: revisá IP, puerto UDP, rcon_password y el permiso del firewall para tu servidor.
+No abras puertos de Internet para esta prueba LAN. La app no cambia el firewall ni la red.
+
+Proyecto: https://github.com/MatiasGrupoN/hmw-lan-tools
+Protocolo contrastado con el código de HorizonMW/HorizonMW-Client, rcon.cpp y network.cpp,
+commit cf81621e85de85187b1d6f49c5aa0f4460fcab07. Implementación propia; no incluye código del juego.

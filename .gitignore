@@ -14,3 +14,7 @@ dist/
 server.cfg
 *.backup
 *.before
+
+# Datos locales de la consola RCON y recursos del juego
+Data/
+MapImages/

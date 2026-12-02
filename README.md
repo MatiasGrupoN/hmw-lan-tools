@@ -64,3 +64,11 @@ Solo se publica el codigo del proyecto y las instrucciones. Los fastfiles, mapas
 Licencia MIT para el codigo original de este repositorio. No es un producto oficial de Activision, Raven, Infinity Ward ni HorizonMW.
 
 [Historial de versiones](docs/CHANGELOG.md). El ejecutable actual se genera como HMW-LAN-Tools-Setup-0.1.3-preview.exe; la publicación del binario en una Release sigue pendiente.
+
+## Consola RCON externa para Windows
+
+La **[HMW LAN Console 0.1.1-preview](external-console/README.md)** permite guardar varios servidores dedicados, consultar mapa/modo/jugadores y administrar partidas sin abrir F12. Incluye perfiles con nombre, exportación `.cfg`, bots, votación, rotación y catálogo local automático de imágenes por mapa.
+
+[Guía de la consola RCON](docs/RCON.md) · [Fuentes y compilación](external-console/README.md).
+
+Su versión es independiente de la del instalador del mod. El ZIP de fuentes no incluye ejecutables, credenciales ni imágenes del juego. Las últimas funciones siguen en prueba contra servidores reales.
